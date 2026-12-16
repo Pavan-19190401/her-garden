@@ -1,0 +1,98 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #14171f;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#garden-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: fixed;
+  top: clamp(6%, 9vh, 13%);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.96);
+  pointer-events: none;
+  opacity: 0;
+  width: min(92vw, 680px);
+  text-shadow: 0 2px 18px rgba(42, 26, 12, 0.38);
+  will-change: opacity, transform;
+}
+
+.pov-label {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.62rem, 1.1vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  opacity: 0.88;
+  margin-bottom: 0.55rem;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.95rem, 4.8vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.45rem;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  line-height: 1.32;
+  opacity: 0.93;
+}
+
+.time-hud {
+  position: fixed;
+  top: clamp(5.5%, 8vh, 10.5%);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48em;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: clamp(0.76rem, 1.4vw, 0.94rem);
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.time-icon {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.loop-veil {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #e6cfa3 0%, #9e7f5a 100%);
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
