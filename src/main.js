@@ -1,6 +1,88 @@
 import './style.css';
 import { HerGardenScene } from './gardenScene.js';
 
+function setupAudio() {
+  const audio = document.getElementById('bgm-audio');
+  const toggleBtn = document.getElementById('sound-toggle');
+  if (!audio || !toggleBtn) return;
+
+  const TARGET_VOL = 0.85;
+  let fadeRaf = null;
+  let unlocked = false;
+
+  function fadeVolumeTo(target, durationMs = 900) {
+    if (fadeRaf) cancelAnimationFrame(fadeRaf);
+    const startVol = audio.volume;
+    const startTime = performance.now();
+    function step(now) {
+      const p = Math.min(1, (now - startTime) / durationMs);
+      audio.volume = startVol + (target - startVol) * p;
+      if (p < 1) {
+        fadeRaf = requestAnimationFrame(step);
+      } else {
+        fadeRaf = null;
+      }
+    }
+    fadeRaf = requestAnimationFrame(step);
+  }
+
+  function updateButtonState() {
+    const isPlaying = !audio.paused && !audio.muted;
+    toggleBtn.classList.toggle('is-muted', !isPlaying);
+    if (unlocked || isPlaying) {
+      toggleBtn.classList.remove('is-prompt');
+    }
+  }
+
+  async function startPlayback() {
+    try {
+      audio.muted = false;
+      if (audio.paused) {
+        audio.volume = 0.02;
+        await audio.play();
+        fadeVolumeTo(TARGET_VOL, 1100);
+      } else {
+        fadeVolumeTo(TARGET_VOL, 400);
+      }
+      unlocked = true;
+      updateButtonState();
+      return true;
+    } catch {
+      updateButtonState();
+      return false;
+    }
+  }
+
+  // Attempt immediate autoplay; if blocked by browser policy, unlock on first user interaction
+  startPlayback().then((ok) => {
+    if (!ok) {
+      toggleBtn.classList.add('is-prompt');
+      toggleBtn.classList.add('is-muted');
+      const onFirstGesture = () => {
+        startPlayback().then((played) => {
+          if (played) {
+            window.removeEventListener('pointerdown', onFirstGesture);
+            window.removeEventListener('keydown', onFirstGesture);
+          }
+        });
+      };
+      window.addEventListener('pointerdown', onFirstGesture, { passive: true });
+      window.addEventListener('keydown', onFirstGesture, { passive: true });
+    }
+  });
+
+  toggleBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (audio.paused || audio.muted) {
+      await startPlayback();
+    } else {
+      audio.muted = true;
+      unlocked = true;
+      updateButtonState();
+    }
+  });
+}
+
 function boot() {
   const canvas = document.getElementById('garden-canvas');
   const ui = {
@@ -11,10 +93,9 @@ function boot() {
     loopVeil: document.getElementById('loop-veil'),
   };
 
-  // Start rendering immediately with zero blocking on external web fonts
   const scene = new HerGardenScene(canvas, ui);
+  setupAudio();
 
-  // Refresh firefly calligraphy targets once "Great Vibes" web font finishes loading
   if (document.fonts && document.fonts.load) {
     Promise.all([
       document.fonts.load('400 220px "Great Vibes"'),
@@ -26,7 +107,6 @@ function boot() {
       .catch(() => {});
   }
 
-  // Allow optional ?t=<seconds>&freeze=1 query params for deterministic inspection
   const params = new URLSearchParams(window.location.search);
   const startT = parseFloat(params.get('t'));
   const freeze = params.get('freeze') === '1';
