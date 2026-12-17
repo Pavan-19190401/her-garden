@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Her Garden</title>
+    <meta name="description" content="So I coded her a garden that never wilts." />
+    <meta property="og:title" content="Her Garden" />
+    <meta property="og:description" content="She loves flowers... so I coded her a garden that never wilts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DHyQf8EO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bx2og8Ct.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="garden-canvas"></canvas>
+
+      <div id="intro-overlay" class="overlay">
+        <div class="pov-label">P O V</div>
+        <h1 class="hero-title">she loves flowers...</h1>
+        <p class="hero-subtitle">
+          so I coded her a garden<br />that never wilts
+        </p>
+      </div>
+
+      <div id="time-hud" class="time-hud" aria-hidden="true">
+        <span id="time-text">18:35</span>
+        <span id="time-icon" class="time-icon">☀</span>
+      </div>
+
+      <div id="loop-veil" class="loop-veil" aria-hidden="true"></div>
+
+      <audio id="bgm-audio" src="./audio/bgm.m4a" loop preload="auto"></audio>
+
+      <button
+        id="sound-toggle"
+        class="sound-toggle is-prompt"
+        type="button"
+        aria-label="Toggle music"
+        title="Toggle music"
+      >
+        <svg class="sound-icon icon-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="sound-icon icon-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span class="sound-label">Tap for music</span>
+      </button>
+    </div>
+
+  </body>
+</html>
